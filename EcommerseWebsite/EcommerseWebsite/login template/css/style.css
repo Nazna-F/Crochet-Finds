@@ -1,0 +1,694 @@
+/* =========================================================
+   CROCHET FINDS - LOGIN PAGE
+   ========================================================= */
+
+
+/* =========================================================
+   BASIC RESET
+   ========================================================= */
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f8f1e9;
+    color: #5b4034;
+}
+
+
+/* =========================================================
+   MAIN LOGIN PAGE
+   ========================================================= */
+
+.cf-login {
+    min-height: 100vh;
+    width: 100%;
+    background: #f8f1e9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 25px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   LOGIN CARD
+   ========================================================= */
+
+.cf-login-card {
+    width: 100%;
+    max-width: 1000px;
+    min-height: 600px;
+    display: flex;
+    flex-direction: row;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(91, 64, 52, 0.15);
+}
+
+
+/* =========================================================
+   LEFT SIDE - LOGIN CONTENT
+   ========================================================= */
+
+.cf-login-content {
+    width: 52%;
+    padding: 55px 65px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+.cf-login-logo {
+    display: inline-block;
+    width: fit-content;
+    padding: 9px 16px;
+    margin-bottom: 45px;
+    background: #6b5143;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+    .cf-login-logo span {
+        color: #f05f5f;
+    }
+
+
+/* =========================================================
+   WELCOME TEXT
+   ========================================================= */
+
+.cf-login-welcome {
+    margin-bottom: 30px;
+}
+
+    .cf-login-welcome h1 {
+        margin: 0 0 10px;
+        color: #5b4034;
+        font-size: 38px;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .cf-login-welcome p {
+        margin: 0;
+        color: #8b7568;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+
+/* =========================================================
+   FORM FIELDS
+   ========================================================= */
+
+.cf-field {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+
+    /* ---------- LABEL ---------- */
+
+    .cf-field label {
+        display: block;
+        margin-bottom: 8px;
+        color: #5b4034;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+
+/* =========================================================
+   PASSWORD LABEL ROW
+   ========================================================= */
+
+.cf-password-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+    .cf-password-label label {
+        margin-bottom: 8px;
+    }
+
+    .cf-password-label a {
+        margin-bottom: 8px;
+        color: #c86f70;
+        font-size: 13px;
+        text-decoration: none;
+    }
+
+        .cf-password-label a:hover {
+            text-decoration: underline;
+        }
+
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
+.cf-input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    box-sizing: border-box;
+    padding: 0 15px;
+    border: 1px solid #ded2c9;
+    border-radius: 7px;
+    background: #fffdfb;
+    color: #5b4034;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+    .cf-input::placeholder {
+        color: #a6968b;
+    }
+
+    .cf-input:hover {
+        border-color: #cbbab0;
+    }
+
+    .cf-input:focus {
+        border-color: #c86f70;
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(200, 111, 112, 0.13);
+    }
+
+
+/* =========================================================
+   SIGN IN / REGISTER BUTTON
+   ========================================================= */
+
+.cl-login01__submit {
+    width: 100%;
+    height: 50px;
+    margin-top: 7px;
+    border: none;
+    border-radius: 7px;
+    background: #6b5143;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(107, 81, 67, 0.18);
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .cl-login01__submit:hover {
+        background: #594237;
+        box-shadow: 0 9px 22px rgba(107, 81, 67, 0.25);
+    }
+
+    .cl-login01__submit:active {
+        transform: translateY(1px);
+    }
+
+    .cl-login01__submit:focus {
+        outline: none;
+    }
+
+    .cl-login01__submit:focus-visible {
+        outline: 3px solid rgba(200, 111, 112, 0.3);
+        outline-offset: 3px;
+    }
+
+
+/* =========================================================
+   REGISTER LINK
+   ========================================================= */
+
+.cf-register {
+    margin: 25px 0 0;
+    text-align: center;
+    color: #8b7568;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+    .cf-register a {
+        color: #c86f70;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .cf-register a:hover {
+            text-decoration: underline;
+        }
+
+
+/* =========================================================
+   RIGHT SIDE - LOGIN IMAGE
+   ========================================================= */
+
+.cf-login-image {
+    position: relative;
+    width: 48%;
+    overflow: hidden;
+    background: #eadbd0;
+}
+
+
+    /* ---------- IMAGE ---------- */
+
+    .cf-login-image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+
+/* =========================================================
+   IMAGE OVERLAY
+   ========================================================= */
+
+.cf-image-overlay {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 100px 38px 38px;
+    color: #ffffff;
+    background: linear-gradient( to bottom, rgba(91, 64, 52, 0), rgba(91, 64, 52, 0.82) );
+}
+
+
+    /* ---------- IMAGE TITLE ---------- */
+
+    .cf-image-overlay h2 {
+        margin: 0 0 10px;
+        color: #ffffff;
+        font-size: 31px;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+
+    /* ---------- IMAGE DESCRIPTION ---------- */
+
+    .cf-image-overlay p {
+        margin: 0;
+        color: #ffffff;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+
+/* =========================================================
+   REGISTER PAGE
+   ========================================================= */
+
+.cf-register-page {
+    width: 100%;
+    max-width: 500px;
+    min-height: 600px;
+    margin: 0 auto;
+    padding: 45px 55px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #ffffff;
+}
+
+
+    /* ---------- REGISTER FIELDS ---------- */
+
+    .cf-register-page .cf-field {
+        width: 100%;
+        margin-bottom: 16px;
+    }
+
+
+    /* ---------- ADDRESS ---------- */
+
+    .cf-register-page .cf-address {
+        height: 80px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+        resize: vertical;
+    }
+
+
+    /* ---------- REGISTER BUTTON ---------- */
+
+    .cf-register-page .cl-login01__submit {
+        margin-top: 5px;
+    }
+
+
+/* =========================================================
+   MESSAGE
+   ========================================================= */
+
+.cf-message {
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+    color: #c86f70;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   REGISTER CARD
+   ========================================================= */
+
+.cf-login-card:has(.cf-register-page) {
+    max-width: 600px;
+    min-height: auto;
+}
+
+
+/* =========================================================
+   ASP.NET TEXTBOX FIX
+   ========================================================= */
+
+input.cf-input {
+    box-sizing: border-box;
+}
+
+input[type="text"].cf-input,
+input[type="email"].cf-input,
+input[type="password"].cf-input {
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+
+/* =========================================================
+   GENERAL FORM FIXES
+   ========================================================= */
+
+.cf-login input,
+.cf-login button {
+    font-family: inherit;
+}
+
+.cf-login a {
+    text-decoration: none;
+}
+
+    .cf-login a:hover {
+        text-decoration: none;
+    }
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+/*
+   Keep image beside the form.
+   The image will NOT move underneath.
+*/
+
+@media (max-width: 850px) {
+
+    .cf-login {
+        padding: 25px 15px;
+    }
+
+    .cf-login-card {
+        flex-direction: row;
+        max-width: 1000px;
+    }
+
+    .cf-login-content {
+        width: 52%;
+        padding: 45px 40px;
+    }
+
+    .cf-login-image {
+        width: 48%;
+        height: auto;
+    }
+}
+
+
+/* =========================================================
+   SMALL SCREEN
+   ========================================================= */
+
+@media (max-width: 500px) {
+
+    .cf-login {
+        padding: 15px;
+    }
+
+    .cf-login-card {
+        border-radius: 14px;
+    }
+
+    .cf-login-content {
+        width: 52%;
+        padding: 35px 25px;
+    }
+
+    .cf-login-logo {
+        margin-bottom: 35px;
+        font-size: 18px;
+    }
+
+    .cf-login-welcome h1 {
+        font-size: 30px;
+    }
+
+    .cf-login-image {
+        width: 48%;
+        height: auto;
+    }
+
+    .cf-image-overlay {
+        padding: 70px 25px 25px;
+    }
+
+        .cf-image-overlay h2 {
+            font-size: 25px;
+        }
+
+    .cf-register-page {
+        padding: 35px 25px;
+    }
+    /* FORCE LOGIN FORM + IMAGE SIDE BY SIDE */
+
+    .cf-login-card {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        width: 100% !important;
+        max-width: 1000px !important;
+    }
+
+    .cf-login-content {
+        width: 52% !important;
+        flex: 0 0 52% !important;
+    }
+
+    .cf-login-image {
+        width: 48% !important;
+        flex: 0 0 48% !important;
+        height: auto !important;
+        min-height: 600px !important;
+    }
+
+        .cf-login-image img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+        }
+    /* =========================================================
+   ADMIN REGISTRATION PAGE
+   ========================================================= */
+
+    .cf-register-page {
+        width: 100%;
+        max-width: 500px;
+        min-height: 600px;
+        margin: 0 auto;
+        padding: 45px 55px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: #ffffff;
+    }
+
+
+        /* =========================================================
+   ADMIN REGISTRATION HEADING
+   ========================================================= */
+
+        .cf-register-page .cf-login-welcome {
+            margin-bottom: 30px;
+        }
+
+            .cf-register-page .cf-login-welcome h1 {
+                margin: 0 0 10px;
+                color: #5b4034;
+                font-size: 32px;
+                font-weight: 700;
+                line-height: 1.2;
+            }
+
+            .cf-register-page .cf-login-welcome p {
+                margin: 0;
+                color: #8b7568;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+
+
+        /* =========================================================
+   FORM FIELDS
+   ========================================================= */
+
+        .cf-register-page .cf-field {
+            width: 100%;
+            margin-bottom: 16px;
+        }
+
+            .cf-register-page .cf-field label {
+                display: block;
+                margin-bottom: 8px;
+                color: #5b4034;
+                font-size: 14px;
+                font-weight: 600;
+            }
+
+
+        /* =========================================================
+   INPUTS
+   ========================================================= */
+
+        .cf-register-page .cf-input {
+            display: block;
+            width: 100%;
+            height: 48px;
+            box-sizing: border-box;
+            padding: 0 15px;
+            border: 1px solid #ded2c9;
+            border-radius: 7px;
+            background: #fffdfb;
+            color: #5b4034;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+            .cf-register-page .cf-input::placeholder {
+                color: #a6968b;
+            }
+
+            .cf-register-page .cf-input:hover {
+                border-color: #cbbab0;
+            }
+
+            .cf-register-page .cf-input:focus {
+                border-color: #c86f70;
+                background: #ffffff;
+                box-shadow: 0 0 0 3px rgba(200, 111, 112, 0.13);
+            }
+
+
+        /* =========================================================
+   CREATE ACCOUNT BUTTON
+   ========================================================= */
+
+        .cf-register-page .cl-login01__submit {
+            width: 100%;
+            height: 50px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 7px;
+            background: #6b5143;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 7px 18px rgba(107, 81, 67, 0.18);
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+            .cf-register-page .cl-login01__submit:hover {
+                background: #594237;
+                box-shadow: 0 9px 22px rgba(107, 81, 67, 0.25);
+            }
+
+
+        /* =========================================================
+   MESSAGE
+   ========================================================= */
+
+        .cf-register-page .cf-message {
+            display: block;
+            margin-top: 10px;
+            text-align: center;
+            color: #c86f70;
+            font-size: 13px;
+        }
+
+
+        /* =========================================================
+   SIGN IN LINK
+   ========================================================= */
+
+        .cf-register-page .cf-register {
+            margin: 25px 0 0;
+            text-align: center;
+            color: #8b7568;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+            .cf-register-page .cf-register a {
+                color: #c86f70;
+                font-weight: 600;
+                text-decoration: none;
+            }
+
+                .cf-register-page .cf-register a:hover {
+                    text-decoration: underline;
+                }
+
+
+    /* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+    @media (max-width: 600px) {
+
+        .cf-register-page {
+            padding: 35px 25px;
+        }
+
+            .cf-register-page .cf-login-welcome h1 {
+                font-size: 28px;
+            }
+    }
+}

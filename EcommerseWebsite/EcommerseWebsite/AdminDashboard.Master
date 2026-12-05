@@ -1,0 +1,122 @@
+﻿<head runat="server">
+
+    <meta charset="utf-8" />
+
+    <title>
+
+        <asp:ContentPlaceHolder ID="title"
+            runat="server">
+        </asp:ContentPlaceHolder>
+
+    </title>
+
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+
+
+    <!-- Bootstrap -->
+
+    <link href="<%= ResolveUrl("~/admin dashboard template/css/bootstrap.min.css") %>"
+          rel="stylesheet" />
+
+
+    <!-- Font Awesome -->
+
+    <link href="<%= ResolveUrl("~/admin dashboard template/css/fontawesome.min.css") %>"
+          rel="stylesheet" />
+
+
+    <!-- Template CSS -->
+
+    <link href="<%= ResolveUrl("~/admin dashboard template/css/templatemo-style.css") %>"
+          rel="stylesheet" />
+
+
+    <!-- Crochet Finds Admin CSS -->
+
+    <link href="<%= ResolveUrl("~/admin dashboard template/css/admin.css") %>"
+          rel="stylesheet" />
+
+
+    <!-- Page-specific CSS -->
+
+    <asp:ContentPlaceHolder ID="head"
+        runat="server">
+    </asp:ContentPlaceHolder>
+
+</head>
+<body>
+
+<form id="form1" runat="server">
+
+    <nav class="cf-navbar">
+
+        <div class="cf-navbar-inner">
+
+            <div class="cf-logo">
+
+                CROCHET
+                <span>FINDS</span>
+
+            </div>
+
+
+            <ul class="cf-nav-menu">
+
+                <li>
+                    <a href="dashboard.aspx">
+                        <i class="fa fa-dashboard"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="products.aspx">
+                        <i class="fa fa-shopping-cart"></i>
+                        Products
+                    </a>
+                </li>
+
+                <li>
+                    <a href="categories.aspx">
+                        <i class="fa fa-tags"></i>
+                        Categories
+                    </a>
+                </li>
+
+            </ul>
+
+
+            <div class="cf-admin">
+
+                <i class="fa fa-user"></i>
+
+                Admin
+
+                <span class="cf-separator">|</span>
+
+                <a href="Home.aspx">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <main class="cf-main">
+
+        <asp:ContentPlaceHolder
+            ID="ContentPlaceHolder1"
+            runat="server">
+
+        </asp:ContentPlaceHolder>
+
+    </main>
+
+</form>
+
+</body>

@@ -1,0 +1,314 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true"
+    CodeBehind="DesignPage.master.cs"
+    Inherits="EcommerseWebsite.DesignPage" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <title>Crochet Finds</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap"
+        rel="stylesheet" />
+
+    <!-- Bootstrap -->
+<link rel="stylesheet" href="<%= ResolveUrl("~/vendor/bootstrap/css/bootstrap.min.css") %>" />
+
+<link rel="stylesheet" href="<%= ResolveUrl("~/assets/css/fontawesome.css") %>" />
+
+<link rel="stylesheet" href="<%= ResolveUrl("~/assets/css/templatemo-sixteen.css") %>" />
+
+<link rel="stylesheet" href="<%= ResolveUrl("~/assets/css/owl.css") %>" />
+
+<link rel="stylesheet" href="<%= ResolveUrl("~/css/style.css") %>?v=1008" />
+    <style>
+    .cf-user-details { position: relative; display: inline-block; }
+    .cf-user-details summary { list-style: none; cursor: pointer; padding: 6px 16px; border-radius: 50px; border: 1.5px solid currentColor; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+    .cf-user-details summary::-webkit-details-marker { display: none; }
+    .cf-user-menu { position: absolute; right: 0; top: 42px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12); min-width: 150px; padding: 6px; z-index: 1050; }
+    .cf-logout-btn { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 12px; color: #dc2626 !important; font-size: 13.5px; font-weight: 600; text-decoration: none !important; border-radius: 6px; }
+    .cf-logout-btn:hover { background-color: #fef2f2; }
+</style>
+
+    <asp:ContentPlaceHolder ID="head"
+        runat="server">
+    </asp:ContentPlaceHolder>
+
+</head>
+
+<body>
+
+    <form id="form1" runat="server">
+
+        <!-- HEADER -->
+
+        <!-- HEADER -->
+        <header>
+            <nav class="navbar navbar-expand-lg">
+                <!-- Using container-fluid to span edge-to-edge -->
+                <div class="container-fluid cf-nav-wrapper">
+
+                    <!-- 1. Brand Logo (far left) -->
+                    <a class="navbar-brand cf-brand" href="<%= ResolveUrl("~/Home.aspx") %>">
+                        <span class="cf-brand-crochet">CROCHET</span>
+                        <span class="cf-brand-flower" aria-hidden="true">✿</span>
+                        <span class="cf-brand-finds">FINDS</span>
+                    </a>
+
+                    <!-- 2. Search Bar (directly beside logo, before links) -->
+                    <div class="cf-search">
+                        <input type="text" id="txtProductSearch"
+                            placeholder="Search products..."
+                            autocomplete="off" />
+                        <button type="button" id="btnProductSearch">
+                            <i class="fa fa-search"></i>
+                        </button>
+                        <div id="searchResults" class="search-results"></div>
+                    </div>
+
+                    <!-- Mobile Toggler -->
+                    <button class="navbar-toggler"
+                            type="button"
+                            data-toggle="collapse"
+                            data-target="#navbarResponsive"
+                            aria-controls="navbarResponsive"
+                            aria-expanded="false"
+                            aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <!-- 3. Navigation Links (floated to the right) -->
+                    <div class="collapse navbar-collapse" id="navbarResponsive">
+                        <ul class="navbar-nav ml-auto">
+                            <li class="nav-item">
+                                <a class="nav-link" href="<%= ResolveUrl("~/Home.aspx") %>">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="<%= ResolveUrl("~/OurProducts.aspx") %>">Our Products</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="<%= ResolveUrl("~/AboutUs.aspx") %>">About Us</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="<%= ResolveUrl("~/ContactUs.aspx") %>">Contact Us</a>
+                            </li>
+                            <% if (Session["uname"] != null) { %>
+    <li class="nav-item">
+        <details class="cf-user-details">
+            <summary class="nav-link"><i class="fa fa-user-circle"></i> Hi, <%= Session["uname"] %> &#9662;</summary>
+            <div class="cf-user-menu">
+                <asp:LinkButton ID="lnkLogout" runat="server" OnClick="lnkLogout_Click" CssClass="cf-logout-btn" CausesValidation="false">
+                    <i class="fa fa-sign-out"></i> Logout
+                </asp:LinkButton>
+            </div>
+        </details>
+    </li>
+<% } else { %>
+    <li class="nav-item">
+        <a class="nav-link" href="<%= ResolveUrl("~/login.aspx") %>">Login</a>
+    </li>
+<% } %>
+                            <li class="nav-item">
+                                <a class="nav-link cart-link" href="<%= ResolveUrl("~/Cart.aspx") %>">
+                                    <i class="fa fa-shopping-cart"></i> Cart
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </nav>
+        </header>
+
+<!-- HOME BANNER -->
+<div class="banner header-text" id="homeBanner" runat="server">
+    <div class="home-banner"
+         style="
+         height: 450px;
+         width: 100%;
+         background-image: url('<%= ResolveUrl("~/assets/images/banne4.png") %>');
+         background-size: cover;
+         background-repeat: no-repeat;
+         background-position: center center;">
+    </div>
+</div>
+
+
+
+
+        <!-- PAGE CONTENT -->
+
+        <asp:ContentPlaceHolder
+            ID="ContentPlaceHolder1"
+            runat="server">
+        </asp:ContentPlaceHolder>
+
+
+
+        <!-- FOOTER -->
+
+
+      
+ 
+<footer class="cf-footer">
+    <div class="cf-footer-container">
+
+        <div class="cf-footer-brand">
+            <h2>CROCHET <span>FINDS</span></h2>
+            <p>Thoughtfully handmade. Beautifully yours.</p>
+            <p class="cf-tagline">
+                Bringing warmth and creativity to every stitch.
+            </p>
+        </div>
+
+        <div class="cf-footer-grid">
+
+            <div class="cf-footer-column">
+                <h3>Explore</h3>
+                <a href="Home.aspx">Home</a>
+                <a href="Products.aspx">All Products</a>
+                <a href="About.aspx">About Us</a>
+                <a href="Account.aspx">My Account</a>
+            </div>
+
+            <div class="cf-footer-column">
+                <h3>Information</h3>
+                <a href="Privacy.aspx">Privacy Policy</a>
+                <a href="Terms.aspx">Terms & Conditions</a>
+                <a href="Shipping.aspx">Shipping Policy</a>
+                <a href="Returns.aspx">Return Policy</a>
+            </div>
+
+            <div class="cf-footer-column">
+                <h3>Contact</h3>
+                <p>crochetfinds@gmail.com</p>
+                <p>+91 XXXXX XXXXX</p>
+                <p>Kerala, India</p>
+            </div>
+
+            <div class="cf-footer-column">
+                <h3>Follow Us</h3>
+                <a href="https://www.instagram.com/YOUR_USERNAME/"
+                   target="_blank">Instagram</a>
+                <a href="https://www.facebook.com/YOUR_PAGE/"
+                   target="_blank">Facebook</a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="cf-footer-bottom">
+        <p>© 2026 Crochet Finds. All Rights Reserved.</p>
+        <p>Made with love, one stitch at a time.</p>
+    </div>
+</footer>
+
+
+    </form>
+
+
+    <!-- JavaScript -->
+
+    <script src="<%= ResolveUrl("~/vendor/jquery/jquery.min.js") %>"></script>
+
+    <script src="<%= ResolveUrl("~/vendor/bootstrap/js/bootstrap.bundle.min.js") %>"></script>
+
+    <script src="<%= ResolveUrl("~/assets/js/custom.js") %>"></script>
+
+    <script src="<%= ResolveUrl("~/assets/js/owl.js") %>"></script>
+
+    <script src="<%= ResolveUrl("~/assets/js/slick.js") %>"></script>
+
+    <script src="<%= ResolveUrl("~/assets/js/isotope.js") %>"></script>
+
+    <script src="<%= ResolveUrl("~/assets/js/accordions.js") %>"></script>
+
+   
+<script>
+    $(document).ready(function () {
+
+        function searchProducts() {
+
+            var searchText = $("#txtProductSearch").val().trim();
+
+            if (searchText.length < 2) {
+                $("#searchResults").hide().empty();
+                return;
+            }
+
+            $.ajax({
+                type: "GET",
+                url: '<%= ResolveUrl("~/ProductSearch.aspx") %>',
+                data: { q: searchText },
+                dataType: "json",
+
+                success: function (data) {
+
+                    $("#searchResults").empty();
+
+                    if (data.length > 0) {
+
+                        $.each(data, function (index, product) {
+
+                            var item = $("<a></a>")
+                                .addClass("search-result-item")
+                                .text(product.name)
+                                .attr("href", '<%= ResolveUrl("~/ProductSearch.aspx") %>?select=' + encodeURIComponent(product.id));
+
+                            $("#searchResults").append(item);
+                        });
+
+                    }
+                    else {
+                        $("#searchResults").append(
+                            $("<div></div>")
+                                .addClass("search-result-item")
+                                .text("No products found")
+                        );
+                    }
+
+                    $("#searchResults").show();
+                }
+            });
+        }
+
+        // Search while typing
+        $("#txtProductSearch").on("input", function () {
+            searchProducts();
+        });
+
+        // Search icon click
+        $("#btnProductSearch").on("click", function (e) {
+            e.preventDefault();
+            searchProducts();
+        });
+
+        // Press Enter
+        $("#txtProductSearch").on("keypress", function (e) {
+            if (e.which === 13) {
+                e.preventDefault();
+                searchProducts();
+            }
+        });
+
+        // Hide results when clicking outside
+        $(document).on("click", function (e) {
+            if (!$(e.target).closest(".cf-search").length) {
+                $("#searchResults").hide();
+            }
+        });
+
+    });
+</script>
+
+  
+
+</body>
+</html>

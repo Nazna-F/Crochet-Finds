@@ -1,0 +1,2380 @@
+/* login-page-01 - Colorlib
+ * Every style this snippet uses, and nothing else. No framework, no build step.
+ */
+
+/* Keeps a host page's framework base styles (Bootstrap's reboot) off this
+   snippet: every element starts from the browser default, then this sheet
+   styles it. On its own page it changes nothing. */
+/*:where(html) :is(html,body,div,span,p,a,h1,h2,h3,h4,h5,h6,label,input,select,option,optgroup,textarea,button,form,fieldset,legend,ul,ol,li,dl,dt,dd,figure,figcaption,
+    ,article,header,footer,nav,main,aside,strong,b,em,i,small,sub,sup,blockquote,pre,code,picture,progress,output,summary,details,address,abbr,mark), :is(html, body) {
+  all: revert;
+}
+:where(html) input::-webkit-datetime-edit,
+:where(html) input::-webkit-datetime-edit-fields-wrapper,
+:where(html) input::-webkit-datetime-edit-text,
+:where(html) input::-webkit-datetime-edit-month-field,
+:where(html) input::-webkit-datetime-edit-day-field,
+:where(html) input::-webkit-datetime-edit-year-field {
+  all: revert;
+}*/
+/* Chrome maps the hidden attribute to display:none below author styles, so the
+   revert above would show every hidden element. Put it back at the weight of
+   one class: the snippet's own class rules can still override it, as they
+   could the browser default. */
+/*:where(html) [hidden]:where(:not([hidden="until-found" i])) {
+  display: none;
+}
+:where(html) :is(img, svg) {
+  vertical-align: revert;
+}
+:where(html) :is(img, table, thead, tbody, tfoot, tr, th, td, caption, hr, iframe, video) {
+  box-sizing: revert;
+}
+:where(html) img {
+  border-style: revert;
+}
+:where(html) table {
+  border-collapse: revert;
+  caption-side: revert;
+}
+:where(html) caption {
+  padding-top: revert;
+  padding-bottom: revert;
+  color: revert;
+  text-align: revert;
+}
+:where(html) th {
+  text-align: revert;
+}
+:where(html) :is(thead, tbody, tfoot, tr, td, th) {
+  border-color: revert;
+  border-style: revert;
+  border-width: revert;
+}
+:where(html) hr {
+  margin: revert;
+  color: revert;
+  background-color: revert;
+  border: revert;
+  opacity: revert;
+  height: revert;
+  overflow: revert;*/
+/*}*/
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/plus-jakarta-sans-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/plus-jakarta-sans-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/plus-jakarta-sans-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/plus-jakarta-sans-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/plus-jakarta-sans-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/plus-jakarta-sans-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/plus-jakarta-sans-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/plus-jakarta-sans-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../fonts/plus-jakarta-sans-800-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../fonts/plus-jakarta-sans-800-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.cl-icon {
+  height: 1em;
+  width: auto;
+  fill: currentColor;
+  display: inline-block;
+}
+
+/*body {
+  margin: 0;
+  background: #fff;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}*/
+
+.cl-login01 {
+  --cl-login01-ink: #0f1f17;
+  --cl-login01-muted: #4b5a52;
+  --cl-login01-line: #dfe5e1;
+  --cl-login01-accent: #166534;
+  --cl-login01-accent-dark: #14532d;
+  --cl-login01-ring: rgba(22, 101, 52, .28);
+  --cl-login01-error: #b42318;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  min-height: 100vh;
+  background: #fff;
+  color: var(--cl-login01-ink);
+  line-height: 1.5;
+}
+
+.cl-login01 *,
+.cl-login01 *::before,
+.cl-login01 *::after {
+  box-sizing: border-box;
+}
+
+.cl-login01 [hidden] {
+  display: none !important;
+}
+
+.cl-login01__vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cl-login01__pane {
+  display: flex;
+  flex-direction: column;
+  padding: 32px clamp(20px, 5vw, 64px);
+}
+
+.cl-login01__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  color: var(--cl-login01-ink);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.cl-login01__brand:focus-visible {
+  outline: 3px solid var(--cl-login01-ring);
+  outline-offset: 4px;
+}
+
+.cl-login01__body {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.cl-login01__form,
+.cl-login01__done {
+  width: 100%;
+  max-width: 400px;
+}
+
+.cl-login01__title {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 3.2vw, 36px);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+}
+
+.cl-login01__sub {
+  margin: 0 0 28px;
+  color: var(--cl-login01-muted);
+  font-size: 15px;
+}
+
+.cl-login01__social {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.cl-login01__social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1px solid var(--cl-login01-line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--cl-login01-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+
+.cl-login01__social-btn:hover {
+  border-color: #b7c4bc;
+  background: #f6f8f7;
+}
+
+.cl-login01__social-btn:focus-visible {
+  outline: 3px solid var(--cl-login01-ring);
+  outline-offset: 2px;
+}
+
+.cl-login01__divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 0;
+  color: var(--cl-login01-muted);
+  font-size: 13px;
+}
+
+.cl-login01__divider::before,
+.cl-login01__divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--cl-login01-line);
+}
+
+.cl-login01__field {
+  margin-bottom: 18px;
+}
+
+.cl-login01__label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cl-login01__label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cl-login01__input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid #c9d3cd;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--cl-login01-ink);
+  font: inherit;
+  font-size: 15px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.cl-login01__input::placeholder {
+  color: #6b7a72;
+}
+
+.cl-login01__input:hover {
+  border-color: #9fb0a6;
+}
+
+.cl-login01__input:focus {
+  outline: none;
+  border-color: var(--cl-login01-accent);
+  box-shadow: 0 0 0 4px var(--cl-login01-ring);
+}
+
+.cl-login01__pw {
+  position: relative;
+}
+
+.cl-login01__pw .cl-login01__input {
+  padding-right: 52px;
+}
+
+.cl-login01__eye {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--cl-login01-muted);
+  cursor: pointer;
+}
+
+.cl-login01__eye:hover {
+  background: #eef2f0;
+  color: var(--cl-login01-ink);
+}
+
+.cl-login01__eye:focus-visible {
+  outline: 3px solid var(--cl-login01-ring);
+  outline-offset: 0;
+}
+
+.cl-login01__eye-off,
+.cl-login01__eye[aria-pressed="true"] .cl-login01__eye-on {
+  display: none;
+}
+
+.cl-login01__eye[aria-pressed="true"] .cl-login01__eye-off {
+  display: block;
+}
+
+.cl-login01__link {
+  color: var(--cl-login01-accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.cl-login01__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cl-login01__link:focus-visible {
+  outline: 3px solid var(--cl-login01-ring);
+  outline-offset: 2px;
+}
+
+.cl-login01__check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 24px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cl-login01__check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--cl-login01-accent);
+}
+
+.cl-login01__check input:focus-visible {
+  outline: 3px solid var(--cl-login01-ring);
+  outline-offset: 2px;
+}
+
+.cl-login01__submit {
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--cl-login01-accent);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -8px rgba(20, 83, 45, .6);
+  transition: background-color .15s ease, transform .15s ease;
+}
+
+.cl-login01__submit:hover {
+  background: var(--cl-login01-accent-dark);
+}
+
+.cl-login01__submit:active {
+  transform: translateY(1px);
+}
+
+.cl-login01__submit:focus-visible {
+  outline: 3px solid var(--cl-login01-ring);
+  outline-offset: 3px;
+}
+
+.cl-login01__live {
+  font-size: 14px;
+}
+
+.cl-login01__live:not(:empty) {
+  margin-top: 12px;
+}
+
+.cl-login01__live p {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fef3f2;
+  color: var(--cl-login01-error);
+  font-weight: 500;
+}
+
+.cl-login01__live p.is-info {
+  background: #ecfdf3;
+  color: #14532d;
+}
+
+.cl-login01__foot {
+  margin: 24px 0 0;
+  color: var(--cl-login01-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.cl-login01__demo {
+  margin: 8px 0 0;
+  color: #5f6d66;
+  font-size: 12px;
+  text-align: center;
+}
+
+.cl-login01__legal {
+  margin: 0;
+  color: var(--cl-login01-muted);
+  font-size: 13px;
+}
+
+.cl-login01__legal .cl-login01__link {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cl-login01-muted);
+}
+
+.cl-login01__error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  color: var(--cl-login01-error);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cl-login01__error::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.cl-login01__error:empty {
+  display: none;
+}
+
+.cl-login01__field.is-error .cl-login01__input {
+  border-color: var(--cl-login01-error);
+  background: #fffbfa;
+}
+
+.cl-login01__field.is-error .cl-login01__input:focus {
+  box-shadow: 0 0 0 4px rgba(180, 35, 24, .18);
+}
+
+.cl-login01__done:focus {
+  outline: none;
+}
+
+.cl-login01__done:focus-visible {
+  outline: 3px solid var(--cl-login01-ring);
+  outline-offset: 8px;
+  border-radius: 12px;
+}
+
+.cl-login01__done-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: #dcfce7;
+  color: var(--cl-login01-accent);
+}
+
+.cl-login01__done-title {
+  margin: 18px 0 8px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+.cl-login01__ghost {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--cl-login01-line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--cl-login01-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cl-login01__ghost:hover {
+  background: #f6f8f7;
+}
+
+.cl-login01__ghost:focus-visible {
+  outline: 3px solid var(--cl-login01-ring);
+  outline-offset: 2px;
+}
+
+.cl-login01__done .cl-login01__demo {
+  text-align: left;
+}
+
+.cl-login01__aside {
+  position: relative;
+  min-height: 100%;
+  margin: 12px 12px 12px 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #1d3b2a;
+  isolation: isolate;
+}
+
+.cl-login01__aside::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(8, 20, 14, 0) 35%, rgba(8, 20, 14, .82) 100%);
+}
+
+.cl-login01__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cl-login01__stat {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .92);
+  color: var(--cl-login01-ink);
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
+}
+
+.cl-login01__quote {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  padding: clamp(24px, 4vw, 48px);
+  color: #fff;
+}
+
+.cl-login01__stars {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.cl-login01__blockquote {
+  margin: 0 0 22px;
+}
+
+.cl-login01__blockquote p {
+  max-width: 34ch;
+  margin: 0;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: 1.35;
+}
+
+.cl-login01__cite {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #e3ece7;
+}
+
+.cl-login01__cite strong {
+  color: #fff;
+}
+
+.cl-login01__avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fde68a;
+  color: #422006;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+@media (max-width: 860px) {
+  .cl-login01 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cl-login01__aside {
+    order: -1;
+    min-height: 180px;
+    margin: 12px 12px 0;
+    border-radius: 20px;
+  }
+
+  .cl-login01__quote {
+    display: none;
+  }
+
+  .cl-login01__stat {
+    top: auto;
+    right: auto;
+    bottom: 16px;
+    left: 16px;
+  }
+
+  .cl-login01__pane {
+    padding-top: 24px;
+  }
+
+  .cl-login01__body {
+    padding: 28px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cl-login01 *,
+    .cl-login01 *::before,
+    .cl-login01 *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+    /* ================================
+   CATEGORY SECTION
+   ================================ */
+
+.category-section {
+    padding: 55px 0;
+    background-color: var(--cf-cream);
+}
+
+    .category-heading {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+        .category-heading h2 {
+            margin: 0;
+            color: #594237;
+            font-size: 32px;
+            font-weight: 500;
+        }
+
+        .category-heading p {
+            margin-top: 8px;
+            color: #8B7568;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+    .category-list {
+        display: flex;
+        justify-content: center;
+        gap: 22px;
+        flex-wrap: wrap;
+    }
+
+.category-card {
+    width: 280px;
+    min-height: 270px;
+    padding: 18px;
+   /* background-color: #FFFDFB;
+    border: 1px solid #E5D4C8;*/
+    border-radius: 12px;
+    box-sizing: border-box;
+    transition: 0.25s;
+}
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px rgba(89, 66, 55, 0.12);
+        }
+
+    .category-image {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+        border-radius: 10px;
+        display: block;
+    }
+
+    .category-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 15px;
+    }
+
+    .category-name {
+        color: #594237;
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+.category-arrow {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #C86F70;
+    color: #FFFFFF;
+    font-size: 18px;
+    line-height: 1;
+    cursor: default;
+    flex-shrink: 0;
+}
+/* ================================
+   PRODUCT SECTION
+   ================================ */
+.product-section {
+    padding: 110px 0 55px 0;
+    background-color: var(--cf-cream);
+    margin-top: 0;
+}
+.product-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+    .product-heading h2 {
+        margin: 0;
+        color: #594237;
+        font-size: 32px;
+        font-weight: 500;
+    }
+
+    .product-heading p {
+        margin-top: 8px;
+        color: #8B7568;
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+
+.product-list {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.product-card {
+    width: 280px;
+    padding: 18px;
+    /*background-color: #FFFDFB;
+    border: 1px solid #E5D4C8;*/
+    border-radius: 12px;
+    box-sizing: border-box;
+    transition: 0.25s;
+}
+
+    .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 18px rgba(89, 66, 55, 0.12);
+    }
+
+.product-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+.product-info {
+    padding: 15px 3px 3px 3px;
+}
+
+.product-name {
+    display: block;
+    color: #594237;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.product-price {
+    display: block;
+    color: #C86F70;
+    font-size: 17px;
+    font-weight: 600;
+}
+/* =================================
+   CROCHET FINDS - PRODUCT DETAILS
+================================= */
+
+.details-section {
+    padding-top: 100px;
+    background: #FFF3E3;
+    color: #594237;
+}
+
+.details-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 25px;
+}
+
+/* Breadcrumb */
+
+.details-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 32px;
+    color: #8B7568;
+    font-size: 14px;
+}
+
+    .details-breadcrumb a {
+        color: #8B7568;
+        text-decoration: none;
+    }
+
+        .details-breadcrumb a:hover {
+            color: #C86F70;
+        }
+
+    .details-breadcrumb span {
+        color: #C86F70;
+    }
+
+/* Main product layout */
+
+.details-row {
+    display: grid;
+    grid-template-columns: 1fr 1.08fr;
+    gap: 55px;
+    align-items: start;
+}
+
+.details-image-section {
+    overflow: hidden;
+}
+
+.main-product-image {
+    width: 100%;
+    height: 540px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Product information */
+
+.details-info {
+    padding: 5px 0;
+}
+
+.handmade-label {
+    display: inline-block;
+    background: #F8E8E5;
+    color: #9D5354;
+    padding: 9px 15px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 18px;
+}
+
+.details-title {
+    color: #594237;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 0 0 14px;
+}
+
+.details-price {
+    display: block;
+    color: #C86F70;
+    font-size: 31px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.details-divider {
+    border: 0;
+    border-top: 1px solid #E9DDD3;
+    margin: 20px 0;
+}
+
+/* Product description */
+
+.details-description {
+    color: #665B56;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+    overflow-wrap: anywhere;
+}
+
+/* Stock and category rows */
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 0;
+    border-bottom: 1px solid #F0E4DD;
+}
+
+.detail-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #F8E8E5;
+    color: #C86F70;
+    font-size: 18px;
+}
+
+.detail-label {
+    color: #594237;
+    font-size: 15px;
+}
+
+.detail-value {
+    margin-left: auto;
+    color: #80695A;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: right;
+}
+
+/* Buttons */
+
+.details-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 28px;
+}
+
+.add-cart-btn {
+    flex: 1;
+    min-height: 54px;
+    padding: 14px 20px;
+    border: 1px solid #C86F70;
+    border-radius: 9px;
+    background: #C86F70;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+    .add-cart-btn:hover {
+        background: #B75E60;
+        border-color: #B75E60;
+    }
+
+.wishlist-btn {
+    width: 54px;
+    height: 54px;
+    border: 1px solid #C86F70;
+    border-radius: 9px;
+    background: transparent;
+    color: #C86F70;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+    .wishlist-btn:hover {
+        background: #F8E8E5;
+    }
+
+/* Additional details panel */
+
+.description-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    margin-top: 45px;
+    padding: 32px 35px;
+    border-radius: 13px;
+    background: #FFF3E3;
+    border: 1px solid #E5D4C8;
+}
+
+.description-content {
+    flex: 1;
+}
+
+.description-box h2 {
+    margin: 0 0 15px;
+    color: #594237;
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.description-box p {
+    margin: 0;
+    color: #665B56a;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.yarn-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 145px;
+    height: 145px;
+    flex-shrink: 0;
+    border: 3px solid #EAC5BE;
+    border-radius: 50%;
+    color: #C86F70;
+    font-size: 85px;
+    opacity: 0.7;
+}
+
+/* Handmade feature items */
+
+.feature-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 24px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #80695A;
+    font-size: 14px;
+}
+
+.feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #F8E2DE;
+    color: #C86F70;
+    font-size: 23px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    .details-section {
+        padding: 25px 0 35px;
+    }
+
+    .details-container {
+        padding: 0 16px;
+    }
+
+    .details-row {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .main-product-image {
+        height: 360px;
+    }
+
+    .details-title {
+        font-size: 29px;
+    }
+
+    .details-price {
+        font-size: 27px;
+    }
+
+    .description-box {
+        padding: 24px 20px;
+        margin-top: 32px;
+    }
+
+        .description-box h2 {
+            font-size: 23px;
+        }
+
+    .yarn-decoration {
+        display: none;
+    }
+
+    .feature-row {
+        gap: 15px;
+    }
+}
+
+/* =================================
+   CROCHET FINDS - SHARED WEBSITE
+================================= */
+
+:root {
+    --cf-cream: #FFF3E3;
+    --cf-brown: #594237;
+    --cf-rose: #C86F70;
+    --cf-light-rose: #E8BDB5;
+    --cf-border: #E5D4C8;
+    --cf-muted: #8B7568;
+}
+
+/* Main page */
+body {
+    background-color: var(--cf-cream);
+    color: var(--cf-brown);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Navbar */
+header {
+    background: var(--cf-cream);
+    border-bottom: 1px solid var(--cf-border);
+    box-shadow: 0 3px 14px rgba(89, 66, 55, 0.05);
+}
+
+    header .navbar {
+        padding: 20px 0;
+    }
+
+    header .navbar-brand h2 {
+        color: var(--cf-brown);
+        font-size: 25px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        margin: 0;
+    }
+
+    header .navbar-brand em {
+        color: var(--cf-rose);
+        font-style: normal;
+    }
+
+    header .navbar-nav .nav-link {
+        color: var(--cf-brown);
+        font-size: 14px;
+        font-weight: 600;
+        padding: 12px 13px;
+        transition: color 0.25s ease;
+    }
+
+        header .navbar-nav .nav-link:hover,
+        header .navbar-nav .nav-item.active .nav-link {
+            color: var(--cf-rose);
+        }
+
+    header .navbar-nav .cart-link {
+        border: 1px solid var(--cf-border);
+        border-radius: 25px;
+        padding: 10px 17px;
+        margin-left: 5px;
+    }
+
+        header .navbar-nav .cart-link:hover {
+            background: var(--cf-rose);
+            border-color: var(--cf-rose);
+            color: white;
+        }
+
+/* Mobile navbar */
+.navbar-toggler {
+    border: 1px solid var(--cf-border);
+    padding: 7px 10px;
+}
+
+    .navbar-toggler:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px var(--cf-light-rose);
+    }
+
+/* Banner */
+.home-banner {
+    background-color: var(--cf-light-rose);
+}
+
+/* Footer */
+footer {
+    background: #F7EEE8;
+    border-top: 1px solid var(--cf-border);
+    margin-top: 50px;
+    padding: 25px 0;
+}
+
+    footer .inner-content p {
+        color: var(--cf-muted);
+        font-size: 13px;
+        text-align: center;
+        margin: 0;
+    }
+
+/* Buttons */
+.add-cart-btn {
+    background: var(--cf-rose);
+    border: 1px solid var(--cf-rose);
+    color: #fff;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+    .add-cart-btn:hover {
+        background: var(--cf-brown);
+        border-color: var(--cf-brown);
+    }
+
+/* Responsive layout */
+@media (max-width: 991px) {
+    header .navbar {
+        padding: 15px;
+    }
+
+    header .navbar-nav {
+        padding-top: 12px;
+    }
+
+        header .navbar-nav .cart-link {
+            display: inline-block;
+            margin: 5px 0;
+        }
+}
+
+
+/* FIX: Navbar text invisible on cream background */
+
+header,
+header .navbar {
+    background-color: #FFFDFB !important;
+}
+
+    header .navbar-brand h2 {
+        color: #594237 !important;
+    }
+
+        header .navbar-brand h2 em {
+            color: #C86F70 !important;
+        }
+
+    header .navbar-nav .nav-link,
+    header .navbar-nav .nav-item .nav-link {
+        color: #594237 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+        header .navbar-nav .nav-link:hover,
+        header .navbar-nav .nav-item.active .nav-link {
+            color: #C86F70 !important;
+        }
+
+    header .navbar-nav .cart-link {
+        color: #594237 !important;
+        border-color: #E5D4C8 !important;
+    }
+
+        header .navbar-nav .cart-link:hover {
+            background-color: #C86F70 !important;
+            color: #FFFFFF !important;
+        }
+
+    /* Crochet Finds logo */
+    header .navbar-brand.cf-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        text-decoration: none;
+        white-space: nowrap;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 23px;
+        font-weight: 800;
+        letter-spacing: -0.8px;
+        line-height: 1;
+    }
+
+    header .navbar-brand .cf-brand-crochet {
+        color: #594237 !important;
+    }
+
+    header .navbar-brand .cf-brand-flower {
+        color: #C86F70 !important;
+        font-size: 25px;
+        line-height: 1;
+        transform: translateY(-2px);
+    }
+
+    header .navbar-brand .cf-brand-finds {
+        color: #C86F70 !important;
+    }
+
+    header .navbar-brand.cf-brand:hover {
+        opacity: 0.85;
+    }
+
+@media (max-width: 480px) {
+    header .navbar-brand.cf-brand {
+        font-size: 19px;
+        gap: 5px;
+    }
+
+    header .navbar-brand .cf-brand-flower {
+        font-size: 21px;
+    }
+}
+
+/* FORCE Crochet Finds logo colors */
+
+/* CROCHET FINDS NAVBAR LOGO */
+header .navbar .navbar-brand.cf-brand {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 7px;
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    font-size: 23px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.8px;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    opacity: 1 !important;
+}
+
+    header .navbar .navbar-brand.cf-brand .cf-brand-crochet {
+        color: #594237 !important;
+        -webkit-text-fill-color: #594237 !important;
+    }
+
+    header .navbar .navbar-brand.cf-brand .cf-brand-flower {
+        color: #C86F70 !important;
+        -webkit-text-fill-color: #C86F70 !important;
+        font-size: 27px;
+    }
+
+    header .navbar .navbar-brand.cf-brand .cf-brand-finds {
+        color: #C86F70 !important;
+        -webkit-text-fill-color: #C86F70 !important;
+    }
+
+@media (max-width: 480px) {
+    header .navbar .navbar-brand.cf-brand {
+        font-size: 19px !important;
+        gap: 5px;
+    }
+}
+.cf-brand .cf-brand-crochet {
+    color: #594237 !important;
+    -webkit-text-fill-color: #594237 !important;
+}
+
+.cf-brand .cf-brand-flower,
+.cf-brand .cf-brand-finds {
+    color: #C86F70 !important;
+    -webkit-text-fill-color: #C86F70 !important;
+}
+/* Pink header background */
+header,
+header .navbar {
+    background-color: #F3E8D8 !important;
+}
+    /* Match header to banner pink */
+    /* Header: pink from the banner */
+    header,
+    header .navbar {
+        background-color: #E8BDB5 !important;
+    }
+
+/* Main website background: warm banner cream */
+body {
+    background-color: #FFF3E3 !important;
+}
+
+main,
+.container-fluid {
+    background-color: transparent;
+}
+/* Header: banner corner pink */
+header,
+header .navbar {
+    background-color: #594237 !important;
+}
+
+
+
+
+/* Keep product and category cards clean */
+/* Category and product cards */
+/* Crochet Finds - Card styling */
+/* Category and product card backgrounds */
+.category-section .category-card,
+.product-section .product-card {
+    background-color: #F4DAD4 !important;
+    border: 1px solid #E5D4C8 !important;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(89, 66, 55, 0.08);
+}
+
+    .category-section .category-card:hover,
+    .product-section .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 18px rgba(89, 66, 55, 0.14);
+    }
+.category-section .category-card {
+    background-color: #FFF3E3 !important;
+    border: 1px solid #E5D4C8 !important;
+}
+/* Brown header with white navigation text */
+header,
+header .navbar {
+    background-color: #594237 !important;
+}
+
+    header .navbar-brand .cf-brand-crochet,
+    header .navbar-brand .cf-brand-finds,
+    header .navbar-brand .cf-brand-flower,
+    header .navbar-nav .nav-link,
+    header .navbar-nav .cart-link {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+    }
+
+        header .navbar-nav .nav-link:hover,
+        header .navbar-nav .nav-item.active .nav-link {
+            color: #E8BDB5 !important;
+        }
+    /* Crochet Finds logo colors */
+    header .navbar-brand.cf-brand .cf-brand-crochet,
+    header .navbar-brand.cf-brand .cf-brand-finds {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+    }
+
+    header .navbar-brand.cf-brand .cf-brand-flower {
+        color: #C86F70 !important;
+        -webkit-text-fill-color: #C86F70 !important;
+    }
+    /* FINAL CROCHET FINDS LOGO COLORS */
+    header .navbar .navbar-brand.cf-brand .cf-brand-crochet {
+        display: inline-block !important;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    header .navbar .navbar-brand.cf-brand .cf-brand-finds {
+        display: inline-block !important;
+        color: #C86F70 !important;
+        -webkit-text-fill-color: #C86F70 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    header .navbar .navbar-brand.cf-brand .cf-brand-flower {
+        color: #C86F70 !important;
+        -webkit-text-fill-color: #C86F70 !important;
+    }
+    header .navbar a.navbar-brand.cf-brand span.cf-brand-finds {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+    }
+/* Crochet Finds - Elegant product cards */
+.product-section .product-card {
+    background-color: #FFFDFB !important;
+    border: 1px solid #E5D4C8 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 14px rgba(89, 66, 55, 0.08);
+    overflow: hidden;
+}
+
+    .product-section .product-card:hover {
+        background-color: #FFFDFB !important;
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(89, 66, 55, 0.12);
+    }
+
+.product-section .product-name {
+    color: #594237 !important;
+}
+
+.product-section .product-price {
+    color: #C86F70 !important;
+}
+
+/* Our Products page - clean card design */
+.product-section .product-card {
+    width: 280px;
+    padding: 14px !important;
+    background: #FFFDFB !important;
+    border: 1px solid #E5D4C8 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 14px rgba(89, 66, 55, 0.08) !important;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+    .product-section .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(89, 66, 55, 0.13) !important;
+    }
+
+.product-section .product-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.product-section .product-info {
+    padding: 15px 3px 5px;
+}
+
+.product-section .product-name {
+    display: block;
+    color: #594237 !important;
+    font-size: 17px;
+    line-height: 1.5;
+    margin-bottom: 7px;
+}
+
+.product-section .product-price {
+    display: block;
+    color: #C86F70 !important;
+    font-size: 17px;
+    font-weight: 700;
+}
+.product-section .product-heading h2 {
+    color: #594237 !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.product-section .product-heading p {
+    color: #8B7568 !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+/* Crochet Finds - Product Card Colour */
+.product-section .product-card {
+    background-color: #FFF3E3 !important;
+}
+
+
+
+/* Quantity buttons on Product Details */
+input[type="submit"].quantity-btn,
+input[type="button"].quantity-btn {
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background-color: #FFF3E3 !important;
+    color: #594237 !important;
+    border: 1px solid #E5D4C8 !important;
+    border-radius: 8px !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 22px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+}
+
+input[type="text"].quantity-input {
+    width: 48px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: center !important;
+    background-color: #FFFFFF !important;
+    color: #594237 !important;
+    border: 1px solid #E5D4C8 !important;
+    border-radius: 8px !important;
+    font-size: 16px !important;
+    box-sizing: border-box !important;
+}
+
+input[type="submit"].quantity-btn:hover,
+input[type="button"].quantity-btn:hover {
+    background-color: #C86F70 !important;
+    color: #FFFFFF !important;
+}
+
+
+/* CROCHET FINDS FOOTER - LIGHT WARM CREAM */
+
+footer.cf-footer {
+    display: block !important;
+    width: 100%;
+    background: #F1E6D9 !important;
+    color: #5B4034 !important;
+    padding: 40px 7% 18px !important;
+    margin-top: 0px !important;
+    border: none !important;
+    box-sizing: border-box;
+}
+
+.cf-footer * {
+    box-sizing: border-box;
+}
+
+.cf-footer-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.cf-footer-brand h2 {
+    color: #5B4034 !important;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 0 0 10px;
+}
+
+    .cf-footer-brand h2 span {
+        color: #B87575 !important;
+    }
+
+.cf-footer-brand p {
+    color: #755B4F !important;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.cf-footer-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+    padding: 20px 0 30px;
+}
+
+.cf-footer-column {
+    display: flex !important;
+    flex-direction: column;
+    gap: 10px;
+}
+
+    .cf-footer-column h3 {
+        color: #B87575 !important;
+        font-size: 16px;
+        margin: 0 0 8px;
+    }
+
+    .cf-footer-column a,
+    .cf-footer-column p {
+        color: #5B4034 !important;
+        font-size: 13px;
+        text-decoration: none;
+        margin: 0;
+        line-height: 1.7;
+    }
+
+        .cf-footer-column a:hover {
+            color: #B87575 !important;
+        }
+
+.cf-footer-bottom {
+    border-top: 1px solid #E2D2C3;
+    padding-top: 17px;
+    display: flex !important;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+    .cf-footer-bottom p {
+        color: #755B4F !important;
+        font-size: 12px;
+        margin: 0;
+    }
+
+@media (max-width: 768px) {
+    .cf-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .cf-footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cf-footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+.cf-footer {
+    margin-top: 0 !important;
+}
+
+/* --- Navbar Alignment & Logo --- */
+/* =========================================
+   NAVBAR LOGO & BRAND SEARCH BAR
+========================================= */
+
+/* Brand Logo (Far Left) */
+header .navbar .navbar-brand.cf-brand {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    font-size: 23px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.8px;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    float: none !important;
+}
+
+    header .navbar .navbar-brand.cf-brand .cf-brand-crochet {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+    }
+
+    header .navbar .navbar-brand.cf-brand .cf-brand-flower {
+        color: #C86F70 !important;
+        -webkit-text-fill-color: #C86F70 !important;
+        font-size: 26px !important;
+        line-height: 1 !important;
+        transform: translateY(-1px);
+    }
+
+    header .navbar .navbar-brand.cf-brand .cf-brand-finds {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+    }
+
+/* --- Search Bar Container (Paced with breathing space) --- */
+
+/* =========================================
+   CROCHET FINDS - FINAL SEARCH BAR DESIGN
+========================================= */
+
+.cf-search {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    margin-left: 38px !important;
+    margin-right: auto !important;
+    height: 42px !important;
+    border-radius: 24px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12) !important;
+    z-index: 10001 !important;
+    box-sizing: border-box !important;
+}
+
+    .cf-search input,
+    .cf-search input#txtProductSearch {
+        width: 220px !important;
+        height: 42px !important;
+        padding: 0 16px !important;
+        margin: 0 !important;
+        border: 1.5px solid #E5D4C8 !important;
+        border-right: none !important;
+        border-radius: 24px 0 0 24px !important;
+        background: #FFF9F3 !important;
+        color: #594237 !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        font-size: 14px !important;
+        outline: none !important;
+        box-sizing: border-box !important;
+    }
+
+        .cf-search input:focus {
+            border-color: #C86F70 !important;
+            background: #FFFFFF !important;
+        }
+
+    .cf-search button {
+        width: 44px !important;
+        height: 42px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: 1.5px solid #C86F70 !important;
+        border-radius: 0 24px 24px 0 !important;
+        background: #C86F70 !important;
+        color: #FFFFFF !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        cursor: pointer !important;
+    }
+
+        .cf-search button:hover {
+            background: #B75E60 !important;
+            border-color: #B75E60 !important;
+        }
+
+        .cf-search button i {
+            color: #FFFFFF !important;
+            font-size: 15px !important;
+            margin: 0 !important;
+        }
+
+/* Search Results Dropdown */
+
+.search-results {
+    display: none;
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    left: 0 !important;
+    width: 264px !important;
+    min-width: 264px !important;
+    max-height: 260px !important;
+    overflow-y: auto !important;
+    padding: 4px 0 !important;
+    background: #FFFDFB !important;
+    border: 1px solid #E5D4C8 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 24px rgba(89, 66, 55, 0.18) !important;
+    z-index: 10002 !important;
+}
+
+.search-result-item {
+    display: block !important;
+    padding: 11px 16px !important;
+    color: #594237 !important;
+    background: #FFFDFB !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    border-bottom: 1px solid #F4E8DF !important;
+    cursor: pointer !important;
+}
+
+    .search-result-item:last-child {
+        border-bottom: none !important;
+    }
+
+    .search-result-item:hover {
+        background: #FFF3E3 !important;
+        color: #C86F70 !important;
+    }
+
+/* Keep dropdown above the page banner */
+
+header {
+    position: relative !important;
+    z-index: 10000 !important;
+}
+
+    header .navbar,
+    header .navbar .container,
+    header .navbar-collapse {
+        overflow: visible !important;
+    }
+
+/* Mobile and Tablet */
+
+@media (max-width: 991px) {
+
+    .cf-search {
+        order: 3 !important;
+        width: 100% !important;
+        margin: 12px 0 4px 0 !important;
+    }
+
+        .cf-search input,
+        .cf-search input#txtProductSearch {
+            width: calc(100% - 44px) !important;
+        }
+
+    .search-results {
+        width: 100% !important;
+        min-width: 100% !important;
+    }
+}
+
+/* =========================================
+   HEADER SIZING ENHANCEMENT (LARGER TEXT)
+========================================= */
+
+header,
+header nav.navbar {
+    background-color: #594237 !important;
+    padding: 14px 0 !important;
+    min-height: 76px !important;
+    height: auto !important;
+}
+
+    header .navbar .container,
+    header .navbar .container-fluid,
+    .cf-nav-wrapper {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 3.5% !important;
+        padding-right: 3.5% !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 1. Larger Brand Logo */
+    header .navbar .navbar-brand.cf-brand {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        margin: 0 40px 0 0 !important;
+        padding: 0 !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        font-size: 26px !important; /* Increased from 22px */
+        font-weight: 800 !important;
+        letter-spacing: -0.5px !important;
+        line-height: 1 !important;
+        white-space: nowrap !important;
+        float: none !important;
+    }
+
+        header .navbar .navbar-brand.cf-brand .cf-brand-crochet,
+        header .navbar .navbar-brand.cf-brand .cf-brand-finds {
+            color: #FFFFFF !important;
+            -webkit-text-fill-color: #FFFFFF !important;
+        }
+
+        header .navbar .navbar-brand.cf-brand .cf-brand-flower {
+            color: #C86F70 !important;
+            -webkit-text-fill-color: #C86F70 !important;
+            font-size: 29px !important; /* Scaled flower icon */
+            transform: translateY(-2px);
+        }
+
+/* 2. Proportional Search Bar with Larger Text */
+.cf-search {
+    position: relative !important;
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    height: 42px !important; /* Scaled from 38px */
+    margin: 0 !important;
+    float: none !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+    border-radius: 22px !important;
+}
+
+    /* Search Input */
+    .cf-search input,
+    .cf-search input#txtProductSearch {
+        width: 220px !important;
+        height: 42px !important;
+        min-height: 42px !important;
+        max-height: 42px !important;
+        padding: 0 16px !important;
+        margin: 0 !important;
+        border: 1.5px solid #E5D4C8 !important;
+        border-right: none !important;
+        border-radius: 22px 0 0 22px !important;
+        background-color: #FFF9F3 !important;
+        color: #594237 !important;
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 14.5px !important; /* Increased from 13px */
+        line-height: 42px !important;
+        outline: none !important;
+        box-sizing: border-box !important;
+        display: inline-block !important;
+        float: none !important;
+        transition: width 0.3s ease, border-color 0.25s ease !important;
+    }
+
+        .cf-search input::placeholder,
+        .cf-search input#txtProductSearch::placeholder {
+            color: #A38B7E !important;
+            font-size: 14px !important; /* Clearer placeholder text */
+        }
+
+        .cf-search input:focus,
+        .cf-search input#txtProductSearch:focus {
+            width: 260px !important;
+            border-color: #C86F70 !important;
+            background-color: #FFFFFF !important;
+        }
+
+    /* Search Button */
+    .cf-search button,
+    .cf-search button#btnProductSearch {
+        width: 44px !important;
+        min-width: 44px !important;
+        height: 42px !important;
+        min-height: 42px !important;
+        max-height: 42px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: 1.5px solid #C86F70 !important;
+        border-radius: 0 22px 22px 0 !important;
+        background: #C86F70 !important;
+        cursor: pointer !important;
+        box-sizing: border-box !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        float: none !important;
+        transition: background 0.25s ease !important;
+    }
+
+        .cf-search button:hover,
+        .cf-search button#btnProductSearch:hover {
+            background: #B75E60 !important;
+            border-color: #B75E60 !important;
+        }
+
+        .cf-search button i,
+        .cf-search button#btnProductSearch i {
+            font-size: 15px !important;
+            color: #FFFFFF !important;
+            line-height: 1 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+/* Dropdown Menu Items */
+.search-results {
+    display: none;
+    position: absolute !important;
+    top: 48px !important;
+    left: 0 !important;
+    width: 100% !important;
+    min-width: 270px !important;
+    background: #FFF9F3 !important;
+    border: 1px solid #E5D4C8 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 8px 22px rgba(89, 66, 55, 0.16) !important;
+    z-index: 99999 !important;
+    max-height: 250px !important;
+    overflow-y: auto !important;
+}
+
+.search-result-item {
+    font-size: 14px !important;
+    padding: 11px 16px !important;
+}
+
+/* 3. Larger Navigation Links */
+header .navbar-collapse {
+    margin-left: auto !important;
+    flex-grow: 0 !important;
+}
+
+header .navbar-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    margin-left: auto !important;
+    padding: 0 !important;
+}
+
+    header .navbar-nav .nav-item {
+        display: flex !important;
+        align-items: center !important;
+        margin: 0 3px !important;
+    }
+
+    header .navbar-nav .nav-link {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        padding: 8px 16px !important; /* Slightly wider clickable area */
+        font-size: 16px !important; /* Increased from 14px */
+        font-weight: 600 !important; /* Bolder for better readability */
+        text-decoration: none !important;
+        transition: color 0.2s ease !important;
+    }
+
+        header .navbar-nav .nav-link:hover {
+            color: #E8BDB5 !important;
+            -webkit-text-fill-color: #E8BDB5 !important;
+        }
+
+    /* 4. Enlarged Cart Button */
+    header .navbar-nav .cart-link {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 9px !important;
+        height: 42px !important; /* Matches search bar height */
+        padding: 0 18px !important;
+        margin-left: 12px !important;
+        border: 1.5px solid #D9B9AA !important;
+        border-radius: 22px !important;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        font-size: 14.5px !important; /* Scaled text */
+        font-weight: 600 !important;
+        background: transparent !important;
+        text-decoration: none !important;
+        transition: 0.25s ease !important;
+    }
+
+        header .navbar-nav .cart-link i {
+            font-size: 16px !important; /* Slightly larger cart icon */
+        }
+
+        header .navbar-nav .cart-link:hover {
+            background: #C86F70 !important;
+            border-color: #C86F70 !important;
+            color: #FFFFFF !important;
+        }
+
+/* 1. Remove browser & body default margins/padding */
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+}
+
+/* 2. Pin the header flush to the very top */
+header {
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 0 !important;
+}
+
+    /* 3. Remove any offset inside the navbar itself */
+    header nav.navbar {
+        margin: 0 !important;
+        top: 0 !important;
+    }
+
+/* 4. Eliminate top spacing on any pre-header or top-bar elements if present */
+.sub-header,
+.top-header,
+#preloader {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 0 !important;
+}
+/* 1. Eliminate any space under the header */
+header {
+    margin-bottom: 0 !important;
+    border-bottom: none !important;
+}
+
+    header nav.navbar {
+        margin-bottom: 0 !important;
+    }
+
+/* 2. Remove residual spacing from the hidden banner container */
+#homeBanner,
+.banner,
+.banner.header-text,
+.home-banner {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 3. Pull page sections flush against the brown header */
+.about-page,
+.contact-page,
+.details-section,
+.product-section,
+.category-section {
+    margin-top: 0 !important;
+    /* Reduce excessive top padding so content sits comfortably below header */
+    padding-top: 40px !important;
+}
+\/* ========================================================
+KILL WHITE STRIP BELOW HEADER
+======================================================== */
+/* 1. Force the entire header container to brown with no extra height */
+header {
+    background-color: #594237 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+
+header nav.navbar {
+    background-color: #594237 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-bottom: none !important;
+}
+
+/* 2. Kill templatemo's default white background & padding on header-text */
+.header-text,
+.banner.header-text {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* 3. If banner is hidden on inner pages, completely collapse its space */
+.banner,
+.banner.header-text,
+#homeBanner {
+    border: none !important;
+}
+
+/* 4. Ensure page sections touch the header seamlessly */
+.product-section,
+.about-page,
+.contact-page {
+    margin-top: 0 !important;
+    background-color: #FFF3E3 !important;
+}
+
+/* Remove the 14px bottom padding causing the white strip */
+header,
+header.background-header,
+.background-header {
+    background-color: #594237 !important;
+    background: #594237 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0px !important; /* Kills the 14px extra space */
+    height: 76px !important;
+    min-height: 76px !important;
+    max-height: 76px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+    header .navbar,
+    .background-header .navbar {
+        height: 76px !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        background-color: #594237 !important;
+    }
+
+    /* 1. Allow the dropdown to extend outside the header bounds */
+    header,
+    header.background-header,
+    header nav.navbar,
+    .cf-nav-wrapper {
+        overflow: visible !important; /* Fixes dropdown getting cut off */
+    }
+
+/* 2. Raise the search bar container above page elements */
+.cf-search {
+    position: relative !important;
+    z-index: 100000 !important; /* Keeps container above page content */
+}
+
+/* 3. Force the dropdown list to float on top of everything */
+.search-results {
+    display: none;
+    position: absolute !important;
+    top: calc(100% + 6px) !important; /* Sits directly below the search bar */
+    left: 0 !important;
+    width: 100% !important;
+    min-width: 260px !important;
+    background: #FFFDFB !important;
+    border: 1px solid #E5D4C8 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 28px rgba(89, 66, 55, 0.22) !important;
+    z-index: 9999999 !important; /* Maximum layer priority */
+    max-height: 250px !important;
+    overflow-y: auto !important;
+}
+
+

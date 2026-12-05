@@ -1,0 +1,506 @@
+﻿/* =========================================================
+   CROCHET FINDS ADMIN PANEL
+   TemplateMo Style + Crochet Finds Colours
+   ========================================================= */
+
+
+/* =========================================================
+   COLOURS
+   ========================================================= */
+
+/*
+    Cream       #F8F1E9
+    White       #FFFDFB
+    Brown       #6B5143
+    Dark Brown  #594237
+    Rose        #C86F70
+    Light Rose  #F5DDDD
+    Muted Brown #8B7568
+*/
+
+
+/* =========================================================
+   GENERAL
+   ========================================================= */
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #F8F1E9;
+    color: #594237;
+    font-family: Arial, sans-serif;
+}
+
+
+/* =========================================================
+   TOP NAVIGATION
+   ========================================================= */
+
+.cf-navbar {
+    width: 100%;
+    height: 125px;
+    background-color: #6B5143;
+    color: #FFFFFF;
+}
+
+
+/* INNER NAV */
+
+.cf-navbar-inner {
+    max-width: 1100px;
+    height: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+.cf-logo {
+    color: #FFFFFF;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+    .cf-logo span {
+        color: #C86F70;
+    }
+
+
+/* =========================================================
+   NAVIGATION MENU
+   ========================================================= */
+
+.cf-nav-menu {
+    display: flex;
+    align-items: stretch;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+    .cf-nav-menu li {
+        height: 100%;
+    }
+
+        .cf-nav-menu li a {
+            height: 100%;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.25s;
+        }
+
+            .cf-nav-menu li a i {
+                color: #F5DDDD;
+                font-size: 18px;
+            }
+
+            .cf-nav-menu li a:hover {
+                background-color: #8B7568;
+                color: #FFFFFF;
+                text-decoration: none;
+            }
+
+
+/* =========================================================
+   ADMIN AREA
+   ========================================================= */
+
+.cf-admin {
+    color: #FFFFFF;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+    .cf-admin i {
+        color: #F5DDDD;
+        margin-right: 6px;
+    }
+
+    .cf-admin a {
+        color: #FFFFFF;
+        text-decoration: none;
+    }
+
+        .cf-admin a:hover {
+            color: #F5DDDD;
+        }
+
+.cf-separator {
+    margin: 0 8px;
+    color: #BFAEA2;
+}
+
+
+/* =========================================================
+   MAIN AREA
+   ========================================================= */
+
+.cf-main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 55px 0 70px 0;
+}
+
+
+/* =========================================================
+   DASHBOARD TITLE
+   ========================================================= */
+
+.dashboard-title {
+    margin: 0 0 8px 0;
+    color: #594237;
+    font-size: 34px;
+    font-weight: 500;
+}
+
+.dashboard-subtitle {
+    margin: 0 0 30px 0;
+    color: #8B7568;
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   WELCOME PANEL
+   ========================================================= */
+
+.welcome-box {
+    background-color: #FFFDFB;
+    border-left: 5px solid #C86F70;
+    border-radius: 5px;
+    padding: 25px 28px;
+    margin-bottom: 25px;
+}
+
+    .welcome-box h3 {
+        margin: 0 0 8px 0;
+        color: #594237;
+        font-size: 22px;
+        font-weight: 500;
+    }
+
+    .welcome-box p {
+        margin: 0;
+        color: #8B7568;
+        font-size: 14px;
+    }
+
+
+/* =========================================================
+   STAT CARDS
+   ========================================================= */
+
+.stat-card {
+    background-color: #FFFDFB;
+    min-height: 130px;
+    padding: 25px;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(89, 66, 55, 0.08);
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #F5DDDD;
+    color: #C86F70;
+    border-radius: 50%;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.stat-info h6 {
+    margin: 0 0 5px 0;
+    color: #8B7568;
+    font-size: 14px;
+}
+
+.stat-info h2 {
+    margin: 0;
+    color: #594237;
+    font-size: 28px;
+}
+
+
+/* =========================================================
+   QUICK ACTIONS
+   ========================================================= */
+
+.dashboard-section {
+    margin-top: 35px;
+}
+
+.section-title {
+    margin-bottom: 20px;
+    color: #594237;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.action-card {
+    display: block;
+    background-color: #FFFDFB;
+    min-height: 130px;
+    padding: 25px;
+    border-radius: 4px;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(89, 66, 55, 0.08);
+}
+
+    .action-card:hover {
+        background-color: #FFFFFF;
+        text-decoration: none;
+    }
+
+    .action-card i {
+        color: #C86F70;
+        font-size: 22px;
+        margin-bottom: 12px;
+    }
+
+    .action-card h5 {
+        margin: 0 0 8px 0;
+        color: #594237;
+        font-size: 17px;
+    }
+
+    .action-card p {
+        margin: 0;
+        color: #8B7568;
+        font-size: 13px;
+    }
+
+
+/* =========================================================
+   ADMIN FORM
+   ========================================================= */
+
+.admin-form {
+    background-color: #FFFDFB;
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(89, 66, 55, 0.08);
+}
+
+    .admin-form h3 {
+        margin: 0 0 25px 0;
+        color: #594237;
+        font-size: 22px;
+        font-weight: 500;
+    }
+
+    .admin-form label {
+        display: block;
+        margin-bottom: 7px;
+        color: #594237;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+
+    /* =========================================================
+   FORM INPUTS
+   ========================================================= */
+
+    .admin-form input[type="text"],
+    .admin-form input[type="number"],
+    .admin-form input[type="file"],
+    .admin-form textarea,
+    .admin-form select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 11px 13px;
+        background-color: #FFFFFF;
+        border: 1px solid #DCCFC5;
+        border-radius: 4px;
+        color: #594237;
+        outline: none;
+    }
+
+    .admin-form textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+        .admin-form input:focus,
+        .admin-form textarea:focus,
+        .admin-form select:focus {
+            border-color: #C86F70;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(200,111,112,0.12);
+        }
+
+
+/* =========================================================
+   BUTTON
+   ========================================================= */
+
+.admin-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #C86F70;
+    border: none;
+    border-radius: 3px;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+    .admin-btn:hover {
+        background-color: #B75E60;
+        color: #FFFFFF;
+    }
+
+
+/* =========================================================
+   TABLE PANEL
+   ========================================================= */
+
+.admin-table-container {
+    background-color: #FFFDFB;
+    padding: 25px;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(89, 66, 55, 0.08);
+    overflow-x: auto;
+}
+
+.admin-table-title {
+    margin: 0 0 20px 0;
+    color: #594237;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .admin-table th {
+        padding: 14px 12px;
+        background-color: #6B5143;
+        color: #FFFFFF;
+        text-align: left;
+        font-size: 13px;
+    }
+
+    .admin-table td {
+        padding: 14px 12px;
+        color: #6B5143;
+        border-bottom: 1px solid #E8DCD2;
+        font-size: 13px;
+    }
+
+    .admin-table tr:hover td {
+        background-color: #FDF7F2;
+    }
+
+
+/* =========================================================
+   PRODUCT IMAGE
+   ========================================================= */
+
+.admin-product-image {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .cf-navbar-inner {
+        padding: 0 20px;
+    }
+
+    .cf-logo {
+        font-size: 20px;
+    }
+
+    .cf-nav-menu li a {
+        padding: 0 15px;
+    }
+
+    .cf-main {
+        padding: 40px 20px;
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .cf-navbar {
+        height: auto;
+    }
+
+    .cf-navbar-inner {
+        flex-wrap: wrap;
+        padding: 20px;
+    }
+
+    .cf-logo {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .cf-nav-menu {
+        height: 50px;
+        width: 100%;
+        justify-content: center;
+    }
+
+        .cf-nav-menu li a {
+            padding: 0 12px;
+            font-size: 13px;
+        }
+
+    .cf-admin {
+        width: 100%;
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .cf-main {
+        padding: 30px 15px;
+    }
+
+    .admin-view-btn {
+        background-color: #6B5143 !important;
+        color: #FFFFFF !important;
+    }
+
+        .admin-view-btn:hover {
+            background-color: #594237 !important;
+            color: #FFFFFF !important;
+        }
+}
